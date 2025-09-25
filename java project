@@ -1,0 +1,92 @@
+import java.util.*;
+
+class Student {
+    private int id;
+    private String name;
+    private double marks;
+
+    Student() {
+        this.id = 0;
+        this.name = "Unknown";
+        this.marks = 0.0;
+    }
+
+    Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public double getMarks() { return marks; }
+    public void setMarks(double marks) { this.marks = marks; }
+
+    public void display() {
+        System.out.println("ID: " + id + " | Name: " + name + " | Marks: " + marks);
+    }
+}
+
+abstract class Department {
+    abstract void deptName();
+}
+
+class CSDepartment extends Department {
+    @Override
+    void deptName() {
+        System.out.println("Department: Computer Science");
+    }
+}
+
+class College {
+    final String collegeName = "DIV-22 Institute";
+    static int studentCount = 0;
+
+    static void showCount() {
+        System.out.println("Total Students: " + studentCount);
+    }
+
+    @Override
+    protected void finalize() throws Throwable {
+        System.out.println("Garbage Collected!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Student[] arr = new Student[3];
+            arr[0] = new Student(1, "Alice", 85.5);
+            arr[1] = new Student(2, "Bob", 90.2);
+            arr[2] = new Student(3, "Charlie", 78.0);
+
+            for (Student s : arr) {
+                s.display();
+                College.studentCount++;
+            }
+
+            Department dept = new CSDepartment();
+            dept.deptName();
+
+            College.showCount();
+
+            ArrayList<String> subjects = new ArrayList<>();
+            subjects.add("Java");
+            subjects.add("DBMS");
+            subjects.add("OS");
+
+            System.out.println("Subjects: " + subjects);
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Program Finished Successfully!");
+        }
+
+        System.gc();
+    }
+}
